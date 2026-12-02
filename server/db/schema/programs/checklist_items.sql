@@ -1,6 +1,5 @@
-DROP TABLE IF EXISTS checklist_items CASCADE;
-
 CREATE TABLE checklist_items (
+  id SERIAL PRIMARY KEY,s
   program_id INT NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
   key VARCHAR(64) NOT NULL,
   label VARCHAR(200) NOT NULL,
