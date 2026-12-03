@@ -22,5 +22,5 @@ CREATE TABLE alerts (
     resolved_by int,
     FOREIGN KEY (resolved_by)
         REFERENCES users(id)
-        ON DELETE SET NULL,
+        ON DELETE SET NULL
 );
