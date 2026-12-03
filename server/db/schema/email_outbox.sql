@@ -4,7 +4,7 @@ CREATE TABLE email_outbox (
     to_email varchar(256) NOT NULL,
     subject text NOT NULL,
     body text NOT NULL,
-    status varchar(16) NOT NULL
+    status varchar(16) NOT NULL DEFAULT 'sending'
         CHECK (status IN ('sending', 'sent', 'failed')),
     delivered_to varchar(256),
     error text,
