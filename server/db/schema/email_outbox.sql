@@ -9,5 +9,5 @@ CREATE TABLE email_outbox (
     delivered_to varchar(256),
     error text,
     sent_by int REFERENCES users(id) ON DELETE SET NULL,
-    sent_at timestamptz DEFAULT now() NOT NULL
+    sent_at timestamptz
 );
