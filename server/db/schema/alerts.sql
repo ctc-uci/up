@@ -7,8 +7,8 @@ CREATE TABLE alerts (
                         'sync_failed', 'email_failed')),
     scope varchar(16) NOT NULL
         CHECK (scope IN ('program', 'partner', 'system')),
-    program_id int REFERENCES programs(id) ON DELETE SET NULL,
-    partner_id int REFERENCES partners(id) ON DELETE SET NULL,
+    program_id int REFERENCES programs(id) ON DELETE CASCADE,
+    partner_id int REFERENCES partners(id) ON DELETE CASCADE,
     message text NOT NULL,
     dedupe_key varchar(200) NOT NULL UNIQUE,
     created_at timestamptz DEFAULT now() NOT NULL,
