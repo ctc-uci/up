@@ -1,5 +1,5 @@
 CREATE TABLE checklist_items (
-  id SERIAL PRIMARY KEY,s
+  id SERIAL PRIMARY KEY,
   program_id INT NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
   key VARCHAR(64) NOT NULL,
   label VARCHAR(200) NOT NULL,
