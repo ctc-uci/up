@@ -9,6 +9,7 @@
   "license": "MIT",
   "scripts": {
     "start": "tsx watch --clear-screen=false src/server.ts",
+    "db:reset": "tsx db/reset.ts",
     "test": "vitest --run",
     "test:watch": "vitest",
     "lint": "eslint",
