@@ -11,3 +11,6 @@ CREATE TABLE users (
     approved_by int REFERENCES users(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+-- case-insensitive: 'Allison' and 'allison' cannot both exist
+CREATE UNIQUE INDEX users_username_lower_idx ON users (lower(username));

@@ -3,3 +3,5 @@ CREATE TABLE program_grants (
   grant_id VARCHAR(16) REFERENCES grants(id) ON DELETE CASCADE,
   PRIMARY KEY (program_id, grant_id)
 );
+
+CREATE INDEX program_grants_grant_idx ON program_grants (grant_id);

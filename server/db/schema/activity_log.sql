@@ -8,3 +8,7 @@ CREATE TABLE activity_log (
     message text NOT NULL,
     created_at timestamptz DEFAULT now() NOT NULL
 );
+
+CREATE INDEX activity_log_program_created_idx ON activity_log (program_id, created_at DESC);
+CREATE INDEX activity_log_partner_created_idx ON activity_log (partner_id, created_at DESC);
+CREATE INDEX activity_log_author_idx ON activity_log (author_user_id);

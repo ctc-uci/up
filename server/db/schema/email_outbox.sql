@@ -11,3 +11,5 @@ CREATE TABLE email_outbox (
     sent_by int REFERENCES users(id) ON DELETE SET NULL,
     sent_at timestamptz
 );
+
+CREATE INDEX email_outbox_program_idx ON email_outbox (program_id);
