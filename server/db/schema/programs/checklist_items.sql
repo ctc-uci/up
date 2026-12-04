@@ -7,7 +7,7 @@ CREATE TABLE checklist_items (
   manual_due_date BOOLEAN NOT NULL DEFAULT FALSE,
   gate VARCHAR(16) CHECK (gate IN ('activate', 'close')),
   status VARCHAR(8) NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'done')),
-  completed_by INT REFERENCES public.users(id),
+  completed_by INT REFERENCES public.users(id) ON DELETE SET NULL,
   completed_at TIMESTAMPTZ,
   UNIQUE (program_id, key)
 );
