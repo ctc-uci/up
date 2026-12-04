@@ -1,8 +1,10 @@
 CREATE TABLE survey_responses (
   id SERIAL PRIMARY KEY,
-  program_id INT REFERENCES programs(id),
-  phase VARCHAR(8) 
+  program_id INT NOT NULL REFERENCES programs(id) ON DELETE CASCADE,
+  phase VARCHAR(8) NOT NULL
     CHECK (phase in ('pre', 'mid', 'post')),
+  -- id of the row in the Google Sheet, so re-syncing doesn't insert duplicates
+  source_row_id VARCHAR(64) NOT NULL,
   submitted_at TIMESTAMPTZ,
   initials VARCHAR(8),
   is_returning BOOLEAN,
@@ -47,8 +49,10 @@ CREATE TABLE survey_responses (
   gained_tools BOOLEAN,
 
   --Open-ended and follow-up (all phases)
-  open_answers JSONB DEFAULT '{}'::jsonb,
+  open_answers JSONB NOT NULL DEFAULT '{}'::jsonb,
   wants_support BOOLEAN,
+
+  UNIQUE (program_id, phase, source_row_id),
 
   -- Phase-dependent constraints
   CONSTRAINT gm_phase_check CHECK (
@@ -71,4 +75,3 @@ CREATE TABLE survey_responses (
     )
   )
 );
-
