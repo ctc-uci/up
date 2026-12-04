@@ -35,7 +35,7 @@ export const verifyToken = async (
 
 /**
  * A higher order function returning a middleware that protects routes based on the user's role.
- * The role "admin" can access all routes
+ * The role "super_admin" can access all routes
  *
  * @param requiredRole a list of roles that can use this route
  */
@@ -53,13 +53,17 @@ export const verifyRole = (requiredRole: string | string[]) => {
         res.locals.decodedToken ??
         (await admin.auth().verifyIdToken(cookies.accessToken));
 
-      const users = await db.query(
-        "SELECT * FROM users WHERE firebase_uid = $1 LIMIT 1",
+      const user = await db.oneOrNone(
+        "SELECT role FROM users WHERE firebase_uid = $1",
         [decodedToken.uid]
       );
 
-      // admins should be allowed to access all routes
-      if (roles.includes(users.at(0).role) || users.at(0).role === "admin") {
+      if (!user) {
+        return res.status(403).send("@verifyRole user not found");
+      }
+
+      // super_admins should be allowed to access all routes
+      if (user.role === "super_admin" || roles.includes(user.role)) {
         next();
       } else {
         res
