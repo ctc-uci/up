@@ -28,3 +28,6 @@ CREATE TABLE alerts (
     resolved_at timestamptz,
     resolved_by int REFERENCES users(id) ON DELETE SET NULL
 );
+
+CREATE INDEX alerts_program_idx ON alerts (program_id);
+CREATE INDEX alerts_partner_idx ON alerts (partner_id);

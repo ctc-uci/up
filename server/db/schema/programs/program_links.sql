@@ -9,3 +9,5 @@ CREATE TABLE program_links (
     created_by INT REFERENCES users(id) ON DELETE SET NULL,
     created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+
+CREATE INDEX program_links_program_idx ON program_links (program_id);

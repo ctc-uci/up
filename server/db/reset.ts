@@ -15,6 +15,8 @@ const SCHEMA_FILES = [
   "partners.sql",
   "app_settings.sql",
   "programs/programs.sql",
+  "programs/sessions.sql",
+  "programs/survey_responses.sql",
   "programs/people.sql",
   "programs/grants.sql",
   "programs/program_people.sql",

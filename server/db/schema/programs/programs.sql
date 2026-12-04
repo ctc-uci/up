@@ -22,3 +22,5 @@ CREATE TABLE programs (
   created_at timestamptz DEFAULT now() NOT NULL,
   updated_at timestamptz DEFAULT now() NOT NULL
 );
+
+CREATE INDEX programs_partner_idx ON programs (partner_id);
