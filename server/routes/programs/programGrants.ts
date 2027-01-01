@@ -10,7 +10,7 @@ programGrantRouter.post("/", async (req, res) => {
         // Destructure req.body
         const { programId, grantId } = req.body ?? {};
         if (!programId || !grantId) {
-            return res.status(404).json({error:"programId or grantId is missing"});
+            return res.status(400).json({error:"programId or grantId is missing"});
         }
         const data = await db.one(
             `INSERT INTO program_grants (program_id, grant_id)

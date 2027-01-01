@@ -10,7 +10,7 @@ programPeopleRouter.post("/", async (req, res) => {
         // Destructure req.body
         const { programId, personId } = req.body ?? {};
         if (!programId || !personId) {
-            return res.status(404).json({error:"programId or personId is missing"});
+            return res.status(400).json({error:"programId or personId is missing"});
         }
         const data = await db.one(
             `INSERT INTO program_people (program_id, person_id)
