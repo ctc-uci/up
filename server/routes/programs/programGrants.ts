@@ -14,16 +14,17 @@ programGrantsRouter.post("/", async (req, res) => {
         }
         const data = await db.one(
             `INSERT INTO program_grants (program_id, grant_id)
-            VALUES ($1, $2)`,
+            VALUES ($1, $2)
+            RETURNING *`,
             [programId, grantId]
         );
 
         res.status(200).json(keysToCamel(data));
     } catch (err) {
-        if (err.code === 23505) {
+        if (err.code === "23505") {
             return res.status(409).json({error:"Grant is already in this program"});
         }
-        if (err.code === 23503) {
+        if (err.code === "23503") {
             return res.status(400).json({error:"Grant / program does not exist"});
         }
         res.status(500).send(err.message);
@@ -42,7 +43,7 @@ programGrantsRouter.get("/", async (req, res) => {
                 g.active
              FROM program_grants pg
              JOIN grants g ON g.id = pg.grant_id
-             WHERE ($1::integer IS NULL OR pg.programId = $1)
+             WHERE ($1::integer IS NULL OR pg.program_id = $1)
              AND ($2::varchar IS NULL OR pg.grant_id = $2)`, 
             [programId || null, grantId || null]);
         res.status(200).json(keysToCamel(data));
@@ -61,7 +62,7 @@ programGrantsRouter.delete("/:programId/:grantId", async (req, res) => {
             RETURNING *`,
             [programId, grantId]
         )
-        if(data.rows.length === 0) {
+        if(!data) {
             return res.status(404).json({error:"programId / grantId pairing does not exist"});
         }
         res.status(200).json(keysToCamel(data));
