@@ -2,10 +2,10 @@ import { keysToCamel } from "@/common/utils";
 import express from "express";
 import { db } from "@/db/db-pgp";
 
-const programGrantRouter = express.Router();
-programGrantRouter.use(express.json());
+const programGrantsRouter = express.Router();
+programGrantsRouter.use(express.json());
 
-programGrantRouter.post("/", async (req, res) => {
+programGrantsRouter.post("/", async (req, res) => {
     try {
         // Destructure req.body
         const { programId, grantId } = req.body ?? {};
@@ -31,7 +31,7 @@ programGrantRouter.post("/", async (req, res) => {
 });
 
 
-programGrantRouter.get("/", async (req, res) => {
+programGrantsRouter.get("/", async (req, res) => {
     const { programId, grantId } = req.query;
 
     try {
@@ -51,7 +51,7 @@ programGrantRouter.get("/", async (req, res) => {
     }
 });
 
-programGrantRouter.delete("/:programId/:grantId", async (req, res) => {
+programGrantsRouter.delete("/:programId/:grantId", async (req, res) => {
     const programId = req.params.programId;
     const grantId = req.params.grantId;
     try{
@@ -70,4 +70,4 @@ programGrantRouter.delete("/:programId/:grantId", async (req, res) => {
     }
 })
 
-export { programGrantRouter };
+export { programGrantsRouter };
