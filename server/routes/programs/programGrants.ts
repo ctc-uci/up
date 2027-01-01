@@ -20,6 +20,12 @@ programGrantRouter.post("/", async (req, res) => {
 
         res.status(200).json(keysToCamel(data));
     } catch (err) {
+        if (err.code === 23505) {
+            return res.status(409).json({error:"Grant is already in this program"});
+        }
+        if (err.code === 23503) {
+            return res.status(400).json({error:"Grant / program does not exist"});
+        }
         res.status(500).send(err.message);
     }
 });
