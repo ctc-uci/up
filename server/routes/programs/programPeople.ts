@@ -36,8 +36,8 @@ programPeopleRouter.get("/", async (req, res) => {
                 p.trained, p.training_date, p.active
              FROM program_people pp
              JOIN people p ON p.id = pp.person_id
-             WHERE ($1::integer IS NULL OR pp.programId = $1)
-             AND ($2::varchar IS NULL OR pp.personId = $2)`, 
+             WHERE ($1::integer IS NULL OR pp.program_id = $1)
+             AND ($2::varchar IS NULL OR pp.person_id = $2)`, 
             [programId || null, personId || null]);
         res.status(200).json(keysToCamel(data));
     } catch (err) {
