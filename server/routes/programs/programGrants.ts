@@ -34,8 +34,8 @@ programGrantRouter.get("/", async (req, res) => {
             `SELECT pg.program_id, pg.grant_id,
                 g.sponsor, g.name, g.amount, g.status,
                 g.active
-             FROM program_people pg
-             JOIN grants g ON p.id = pg.grant_id
+             FROM program_grants pg
+             JOIN grants g ON g.id = pg.grant_id
              WHERE ($1::integer IS NULL OR pg.programId = $1)
              AND ($2::varchar IS NULL OR pg.grant_id = $2)`, 
             [programId || null, grantId || null]);
@@ -50,7 +50,7 @@ programGrantRouter.delete("/:programId/:grantId", async (req, res) => {
     const grantId = req.params.grantId;
     try{
         const data = await db.oneOrNone(
-            `DELETE FROM program_people
+            `DELETE FROM program_grants
             WHERE program_id = $1 AND grant_id = $2`,
             [programId, grantId]
         )
