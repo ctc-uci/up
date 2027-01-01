@@ -39,7 +39,7 @@ programGrantRouter.get("/", async (req, res) => {
              WHERE ($1::integer IS NULL OR pg.programId = $1)
              AND ($2::varchar IS NULL OR pg.grant_id = $2)`, 
             [programId || null, grantId || null]);
-        res.status(200).json(keysToCamel(data.rows));
+        res.status(200).json(keysToCamel(data));
     } catch (err) {
         res.status(500).send(err.message);
     }

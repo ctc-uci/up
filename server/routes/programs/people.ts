@@ -16,7 +16,7 @@ peopleRouter.get("/", async (req, res) => {
              AND ($2::boolean IS NULL OR active = $2)`, 
             [kind === "mentor" || kind === "volunteer" ? kind : null, 
             active === "true" ? true : active === "false" ? false : null]);
-        res.status(200).json(keysToCamel(data.rows));
+        res.status(200).json(keysToCamel(data));
     } catch (err) {
         res.status(500).send(err.message);
     }

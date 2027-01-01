@@ -14,7 +14,7 @@ grantsRouter.get("/", async (req, res) => {
              FROM grants 
              WHERE ($1::boolean IS NULL OR active = $1)`, 
             [active === "true" ? true : active === "false" ? false : null]);
-        res.status(200).json(keysToCamel(data.rows));
+        res.status(200).json(keysToCamel(data));
     } catch (err) {
         res.status(500).send(err.message);
     }

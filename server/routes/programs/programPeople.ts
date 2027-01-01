@@ -39,7 +39,7 @@ programPeopleRouter.get("/", async (req, res) => {
              WHERE ($1::integer IS NULL OR pp.programId = $1)
              AND ($2::varchar IS NULL OR pp.personId = $2)`, 
             [programId || null, personId || null]);
-        res.status(200).json(keysToCamel(data.rows));
+        res.status(200).json(keysToCamel(data));
     } catch (err) {
         res.status(500).send(err.message);
     }
