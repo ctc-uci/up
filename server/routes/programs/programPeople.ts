@@ -14,16 +14,17 @@ programPeopleRouter.post("/", async (req, res) => {
         }
         const data = await db.one(
             `INSERT INTO program_people (program_id, person_id)
-            VALUES ($1, $2)`,
+            VALUES ($1, $2)
+            RETURNING *`,
             [programId, personId]
         );
 
         res.status(200).json(keysToCamel(data));
     } catch (err) {
-        if (err.code === 23505) {
+        if (err.code === "23505") {
             return res.status(409).json({error:"Person is already in this program"});
         }
-        if (err.code === 23503) {
+        if (err.code === "23503") {
             return res.status(400).json({error:"Person / program does not exist"});
         }
         res.status(500).send(err.message);
@@ -61,7 +62,7 @@ programPeopleRouter.delete("/:programId/:personId", async (req, res) => {
             RETURNING *`,
             [programId, personId]
         )
-        if(data.rows.length === 0) {
+        if(!data) {
             return res.status(404).json({error:"programId / personId pairing does not exist"});
         }
     res.status(200).json(keysToCamel(data));
