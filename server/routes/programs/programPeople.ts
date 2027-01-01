@@ -51,12 +51,14 @@ programPeopleRouter.delete("/:programId/:personId", async (req, res) => {
     try{
         const data = await db.oneOrNone(
             `DELETE FROM program_people
-            WHERE program_id = $1 AND person_id = $2`,
+            WHERE program_id = $1 AND person_id = $2
+            RETURNING *`,
             [programId, personId]
         )
         if(data.rows.length === 0) {
             return res.status(404).json({error:"programId / personId pairing does not exist"});
         }
+    res.status(200).json(keysToCamel(data));
     } catch (err) {
         res.status(500).send(err.message);
     }

@@ -51,12 +51,14 @@ programGrantRouter.delete("/:programId/:grantId", async (req, res) => {
     try{
         const data = await db.oneOrNone(
             `DELETE FROM program_grants
-            WHERE program_id = $1 AND grant_id = $2`,
+            WHERE program_id = $1 AND grant_id = $2
+            RETURNING *`,
             [programId, grantId]
         )
         if(data.rows.length === 0) {
             return res.status(404).json({error:"programId / grantId pairing does not exist"});
         }
+        res.status(200).json(keysToCamel(data));
     } catch (err) {
         res.status(500).send(err.message);
     }
