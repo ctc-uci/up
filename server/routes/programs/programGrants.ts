@@ -13,7 +13,7 @@ programGrantRouter.post("/", async (req, res) => {
             return res.status(404).json({error:"programId or grantId is missing"});
         }
         const data = await db.one(
-            `INSERT INTO program_grants (program_id, grantId)
+            `INSERT INTO program_grants (program_id, grant_id)
             VALUES ($1, $2)`,
             [programId, grantId]
         );
@@ -31,13 +31,13 @@ programGrantRouter.get("/", async (req, res) => {
     try {
         // Query database
         const data = await db.any(
-            `SELECT pg.program_id, pg.grantId,
+            `SELECT pg.program_id, pg.grant_id,
                 g.sponsor, g.name, g.amount, g.status,
                 g.active
              FROM program_people pg
-             JOIN grants g ON p.id = pg.grantId
+             JOIN grants g ON p.id = pg.grant_id
              WHERE ($1::integer IS NULL OR pg.programId = $1)
-             AND ($2::varchar IS NULL OR pg.grantId = $2)`, 
+             AND ($2::varchar IS NULL OR pg.grant_id = $2)`, 
             [programId || null, grantId || null]);
         res.status(200).json(keysToCamel(data.rows));
     } catch (err) {
@@ -51,7 +51,7 @@ programGrantRouter.delete("/:programId/:grantId", async (req, res) => {
     try{
         const data = await db.oneOrNone(
             `DELETE FROM program_people
-            WHERE program_id = $1 AND grantId = $2`,
+            WHERE program_id = $1 AND grant_id = $2`,
             [programId, grantId]
         )
         if(data.rows.length === 0) {
