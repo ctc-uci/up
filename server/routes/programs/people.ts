@@ -9,7 +9,7 @@ peopleRouter.get("/", async (req, res) => {
     const { kind, active} = req.query;
     try {
         // Query database
-        const data = await db.query(
+        const data = await db.any(
             `SELECT * 
              FROM people 
              WHERE ($1::varchar IS NULL OR kind = $1)
@@ -25,7 +25,7 @@ peopleRouter.get("/", async (req, res) => {
 peopleRouter.get("/:id", async (req, res) => {
     try {
         // Query database
-        const data = await db.query("SELECT * FROM people WHERE id = $1", [req.params.id]);
+        const data = await db.oneOrNone("SELECT * FROM people WHERE id = $1", [req.params.id]);
         if (data.rows.length === 0) {
             return res.status(404).json({error:"Person not found"});
         }

@@ -12,7 +12,7 @@ programGrantRouter.post("/", async (req, res) => {
         if (!programId || !grantId) {
             return res.status(404).json({error:"programId or grantId is missing"});
         }
-        const data = await db.query(
+        const data = await db.one(
             `INSERT INTO program_grants (program_id, grantId)
             VALUES ($1, $2)`,
             [programId, grantId]
@@ -30,7 +30,7 @@ programGrantRouter.get("/", async (req, res) => {
 
     try {
         // Query database
-        const data = await db.query(
+        const data = await db.any(
             `SELECT pg.program_id, pg.grantId,
                 g.sponsor, g.name, g.amount, g.status,
                 g.active
@@ -49,7 +49,7 @@ programGrantRouter.delete("/:programId/:grantId", async (req, res) => {
     const programId = req.params.programId;
     const grantId = req.params.grantId;
     try{
-        const data = await db.query(
+        const data = await db.oneOrNone(
             `DELETE FROM program_people
             WHERE program_id = $1 AND grantId = $2`,
             [programId, grantId]

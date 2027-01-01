@@ -12,7 +12,7 @@ programPeopleRouter.post("/", async (req, res) => {
         if (!programId || !personId) {
             return res.status(404).json({error:"programId or personId is missing"});
         }
-        const data = await db.query(
+        const data = await db.one(
             `INSERT INTO program_people (program_id, person_id)
             VALUES ($1, $2)`,
             [programId, personId]
@@ -30,7 +30,7 @@ programPeopleRouter.get("/", async (req, res) => {
 
     try {
         // Query database
-        const data = await db.query(
+        const data = await db.any(
             `SELECT pp.program_id, pp.person_id,
                 p.kind, p.name, p.email, p.phone,
                 p.trained, p.training_date, p.active
@@ -49,7 +49,7 @@ programPeopleRouter.delete("/:programId/:personId", async (req, res) => {
     const programId = req.params.programId;
     const personId = req.params.personId;
     try{
-        const data = await db.query(
+        const data = await db.oneOrNone(
             `DELETE FROM program_people
             WHERE program_id = $1 AND person_id = $2`,
             [programId, personId]

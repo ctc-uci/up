@@ -9,7 +9,7 @@ grantsRouter.get("/", async (req, res) => {
     const { active } = req.query;
     try {
         // Query database
-        const data = await db.query(
+        const data = await db.any(
             `SELECT * 
              FROM grants 
              WHERE ($1::boolean IS NULL OR active = $1)`, 
@@ -23,7 +23,7 @@ grantsRouter.get("/", async (req, res) => {
 grantsRouter.get("/:id", async (req, res) => {
     try {
         // Query database
-        const data = await db.query("SELECT * FROM grants WHERE id = $1", [req.params.id]);
+        const data = await db.oneOrNone("SELECT * FROM grants WHERE id = $1", [req.params.id]);
         if (data.rows.length === 0) {
             return res.status(404).json({error:"Grant not found"});
         }
