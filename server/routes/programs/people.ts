@@ -26,10 +26,10 @@ peopleRouter.get("/:id", async (req, res) => {
     try {
         // Query database
         const data = await db.oneOrNone("SELECT * FROM people WHERE id = $1", [req.params.id]);
-        if (data.rows.length === 0) {
+        if (!data) {
             return res.status(404).json({error:"Person not found"});
         }
-        res.status(200).json(keysToCamel(data.rows[0]));
+        res.status(200).json(keysToCamel(data));
     } catch (err) {
         res.status(500).send(err.message);
     }
